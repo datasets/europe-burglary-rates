@@ -1,0 +1,12 @@
+{
+  "retrieved": "2026-12-23",
+  "userAgent": "datahub-commons-refresh/1.0 (+https://github.com/datasets; hello@datahub.io)",
+  "files": [
+    {
+      "name": "crim_off_cat.csv",
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/CRIM_OFF_CAT/A.ICCS0401+ICCS0501+ICCS05012+ICCS0502+ICCS05021.NR+P_HTHAB.?format=SDMX-CSV",
+      "bytes": 468002,
+      "sha256": "1b2f8baefa4f252c91a25609366a50039545a99263d1443a58e35e88a4657492"
+    }
+  ]
+}

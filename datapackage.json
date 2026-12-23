@@ -1,0 +1,1003 @@
+{
+  "name": "europe-burglary-rates",
+  "title": "Burglary Rates by Country in Europe",
+  "description": "Home burglaries, thefts, robberies and vehicle thefts recorded by the police per 100,000 people in European countries, by year since 2008. Dutch home burglary fell by more than three quarters between 2012 and 2024.",
+  "keywords": [
+    "burglary rates by country",
+    "burglary rate europe",
+    "home burglary statistics",
+    "theft rate by country",
+    "robbery rate by country",
+    "car theft by country",
+    "crime rates in europe",
+    "eurostat crime statistics"
+  ],
+  "licenses": [
+    {
+      "name": "CC-BY-4.0",
+      "title": "Creative Commons Attribution 4.0. Source: Eurostat.",
+      "path": "https://ec.europa.eu/eurostat/web/main/help/copyright-notice"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Eurostat, Police-recorded offences by offence category (crim_off_cat)",
+      "path": "https://ec.europa.eu/eurostat/databrowser/view/crim_off_cat/default/table"
+    }
+  ],
+  "upkeep": {
+    "mode": "living",
+    "refresh": "annual",
+    "workflow": ".github/workflows/update.yml",
+    "maxLagDays": 450,
+    "gate": {
+      "minRows": 665,
+      "key": [
+        "country",
+        "year"
+      ],
+      "dateField": "year",
+      "maxKeyLoss": 0,
+      "resources": {
+        "data/change.csv": {
+          "minRows": 36,
+          "key": "country",
+          "dateField": "latest_year"
+        },
+        "data/breaks.csv": {
+          "minRows": 103,
+          "key": [
+            "country",
+            "offence",
+            "first_year"
+          ],
+          "dateField": "first_year",
+          "maxKeyLoss": 0
+        }
+      }
+    }
+  },
+  "status": "monitored",
+  "resources": [
+    {
+      "path": "data/rates.csv",
+      "name": "rates",
+      "title": "Burglary, theft and robbery rates and numbers, one row per country and year",
+      "mediatype": "text/csv",
+      "format": "csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "country",
+          "year"
+        ],
+        "fields": [
+          {
+            "name": "country",
+            "type": "string",
+            "description": "Country name. The United Kingdom is given as England and Wales, Scotland, and Northern Ireland, as Eurostat gives it.",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "iso2",
+            "type": "string",
+            "description": "Two-letter ISO country code. GB for all three parts of the United Kingdom; XK is the usual code for Kosovo."
+          },
+          {
+            "name": "iso3",
+            "type": "string",
+            "description": "Three-letter ISO country code. GBR for all three parts of the United Kingdom; XKX is the usual code for Kosovo."
+          },
+          {
+            "name": "eu_member",
+            "type": "boolean",
+            "description": "Whether the country is a member of the European Union now."
+          },
+          {
+            "name": "year",
+            "type": "integer",
+            "description": "Calendar year.",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "home_burglary_rate",
+            "type": "number",
+            "description": "Burglaries of private homes recorded by the police per 100,000 people. Meant to be part of burglary; Estonia counts them under theft. Blank where Eurostat has no figure."
+          },
+          {
+            "name": "burglary_rate",
+            "type": "number",
+            "description": "Burglaries of all kinds recorded by the police per 100,000 people. Meant to include home burglaries, but lower than them in Albania 2008 to 2016, Bulgaria 2022 to 2024 and Luxembourg 2015 and 2016. Blank where Eurostat has no figure."
+          },
+          {
+            "name": "theft_rate",
+            "type": "number",
+            "description": "Thefts, not counting burglary and robbery recorded by the police per 100,000 people. Meant to include vehicle theft, but lower than it in Cyprus 2010 to 2017. Estonia's home burglaries are counted here. Blank where Eurostat has no figure."
+          },
+          {
+            "name": "vehicle_theft_rate",
+            "type": "number",
+            "description": "Thefts of motor vehicles or their parts recorded by the police per 100,000 people. Meant to be part of theft. Blank where Eurostat has no figure."
+          },
+          {
+            "name": "robbery_rate",
+            "type": "number",
+            "description": "Robberies (theft with force or threat) recorded by the police per 100,000 people. Blank where Eurostat has no figure."
+          },
+          {
+            "name": "home_burglaries",
+            "type": "integer",
+            "description": "Burglaries of private homes recorded by the police, number. Meant to be part of burglary; Estonia counts them under theft. Blank where Eurostat has no figure."
+          },
+          {
+            "name": "burglaries",
+            "type": "integer",
+            "description": "Burglaries of all kinds recorded by the police, number. Meant to include home burglaries, but lower than them in Albania 2008 to 2016, Bulgaria 2022 to 2024 and Luxembourg 2015 and 2016. Blank where Eurostat has no figure."
+          },
+          {
+            "name": "thefts",
+            "type": "integer",
+            "description": "Thefts, not counting burglary and robbery recorded by the police, number. Meant to include vehicle theft, but lower than it in Cyprus 2010 to 2017. Estonia's home burglaries are counted here. Blank where Eurostat has no figure."
+          },
+          {
+            "name": "vehicle_thefts",
+            "type": "integer",
+            "description": "Thefts of motor vehicles or their parts recorded by the police, number. Meant to be part of theft. Blank where Eurostat has no figure."
+          },
+          {
+            "name": "robberies",
+            "type": "integer",
+            "description": "Robberies (theft with force or threat) recorded by the police, number. Blank where Eurostat has no figure."
+          }
+        ]
+      }
+    },
+    {
+      "path": "data/change.csv",
+      "name": "change",
+      "title": "How home burglary has changed, one row per country",
+      "mediatype": "text/csv",
+      "format": "csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "country"
+        ],
+        "fields": [
+          {
+            "name": "country",
+            "type": "string",
+            "description": "Country name. The United Kingdom is given as England and Wales, Scotland, and Northern Ireland, as Eurostat gives it.",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "iso2",
+            "type": "string",
+            "description": "Two-letter ISO country code. GB for all three parts of the United Kingdom; XK is the usual code for Kosovo."
+          },
+          {
+            "name": "iso3",
+            "type": "string",
+            "description": "Three-letter ISO country code. GBR for all three parts of the United Kingdom; XKX is the usual code for Kosovo."
+          },
+          {
+            "name": "eu_member",
+            "type": "boolean",
+            "description": "Whether the country is a member of the European Union now."
+          },
+          {
+            "name": "comparable_from",
+            "type": "integer",
+            "description": "First year of the country's current unbroken series: 2008, its first year with a figure, or the latest break listed in breaks.csv. Countries with only one year since their latest break are left out."
+          },
+          {
+            "name": "first_rate",
+            "type": "number",
+            "description": "Home burglaries per 100,000 people in that first year."
+          },
+          {
+            "name": "peak_year",
+            "type": "integer",
+            "description": "Year with the highest rate since then."
+          },
+          {
+            "name": "peak_rate",
+            "type": "number",
+            "description": "Home burglaries per 100,000 people in the peak year."
+          },
+          {
+            "name": "latest_year",
+            "type": "integer",
+            "description": "Latest year with a figure."
+          },
+          {
+            "name": "latest_rate",
+            "type": "number",
+            "description": "Home burglaries per 100,000 people in the latest year."
+          },
+          {
+            "name": "change_since_first_pct",
+            "type": "number",
+            "description": "Change in the rate from the first year to the latest, percent."
+          },
+          {
+            "name": "change_since_2012_pct",
+            "type": "number",
+            "description": "Change in the rate from 2012 to the newest year in the dataset, percent. Blank where breaks.csv lists a break after 2012 or the series stops early."
+          }
+        ]
+      }
+    },
+    {
+      "path": "data/breaks.csv",
+      "name": "breaks",
+      "title": "Years when a country's figures jump or its counting changed (a partial list)",
+      "mediatype": "text/csv",
+      "format": "csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "country",
+          "offence",
+          "first_year"
+        ],
+        "fields": [
+          {
+            "name": "country",
+            "type": "string",
+            "description": "Country name. The United Kingdom is given as England and Wales, Scotland, and Northern Ireland, as Eurostat gives it.",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "iso3",
+            "type": "string",
+            "description": "Three-letter ISO country code. GBR for all three parts of the United Kingdom; XKX is the usual code for Kosovo."
+          },
+          {
+            "name": "offence",
+            "type": "string",
+            "description": "Which column of rates.csv is affected.",
+            "constraints": {
+              "enum": [
+                "home burglary",
+                "burglary",
+                "theft",
+                "vehicle theft",
+                "robbery"
+              ]
+            }
+          },
+          {
+            "name": "first_year",
+            "type": "integer",
+            "description": "First year on the new footing. Don't compare it with earlier years."
+          },
+          {
+            "name": "rate",
+            "type": "number",
+            "description": "Offences per 100,000 people in that year."
+          },
+          {
+            "name": "previous_year",
+            "type": "integer",
+            "description": "The year with a figure before it."
+          },
+          {
+            "name": "previous_rate",
+            "type": "number",
+            "description": "Offences per 100,000 people in that earlier year."
+          },
+          {
+            "name": "basis",
+            "type": "string",
+            "description": "documented: Eurostat or the national statistics office mentions a change (Eurostat's notes often leave out the year, so it is read from the figures). jump: the figures move sharply and no dated note explains it; it may be a change in counting or in crime. inferred: this figure moves little, but the country's other offences jump that year.",
+            "constraints": {
+              "enum": [
+                "documented",
+                "jump",
+                "inferred"
+              ]
+            }
+          },
+          {
+            "name": "note",
+            "type": "string",
+            "description": "What happened, in a few words."
+          }
+        ]
+      }
+    }
+  ],
+  "views": [
+    {
+      "name": "change-since-2012",
+      "title": "Home burglary has at least halved in 10 of 17 European countries since 2012",
+      "description": "Change in police-recorded home burglaries per 100,000 people from 2012 to 2024, for the 17 countries whose series run to 2024 with no clear break that we found. All 17 fell. Estonia, Lithuania, the Netherlands and Slovakia are down by about three quarters or more, Germany by just under half, Sweden by about a quarter.",
+      "resources": [
+        "change"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": {
+          "step": 25
+        },
+        "transform": [
+          {
+            "filter": "isValid(datum.change_since_2012_pct) && datum.change_since_2012_pct !== ''"
+          },
+          {
+            "calculate": "(toNumber(datum.change_since_2012_pct)) / 1",
+            "as": "v"
+          },
+          {
+            "calculate": "datum.country",
+            "as": "lab"
+          }
+        ],
+        "encoding": {
+          "y": {
+            "field": "lab",
+            "type": "nominal",
+            "title": null,
+            "sort": {
+              "field": "v",
+              "op": "max",
+              "order": "ascending"
+            },
+            "axis": {
+              "ticks": false,
+              "domain": false,
+              "labelLimit": 220,
+              "labelFontSize": 12
+            }
+          },
+          "x": {
+            "field": "v",
+            "type": "quantitative",
+            "title": "Change in home burglary rate, 2012 to 2024 (%)",
+            "axis": {
+              "tickCount": 6,
+              "grid": false
+            },
+            "scale": {
+              "domainMax": 0,
+              "domainMin": -95
+            }
+          }
+        },
+        "layer": [
+          {
+            "mark": {
+              "type": "bar"
+            },
+            "encoding": {
+              "color": {
+                "condition": {
+                  "test": {
+                    "field": "lab",
+                    "oneOf": [
+                      "Netherlands",
+                      "Denmark",
+                      "Estonia",
+                      "Lithuania",
+                      "Slovakia",
+                      "Portugal",
+                      "Malta",
+                      "Austria",
+                      "Croatia",
+                      "Belgium"
+                    ]
+                  },
+                  "value": "#111827"
+                },
+                "value": "#b6bcc6"
+              },
+              "tooltip": [
+                {
+                  "field": "lab",
+                  "title": "Country"
+                },
+                {
+                  "field": "v",
+                  "title": "Change in home burglary rate, 2012 to 2024 (%)",
+                  "format": ".0f"
+                }
+              ]
+            }
+          },
+          {
+            "mark": {
+              "type": "text",
+              "align": {
+                "expr": "datum.v < 0 ? 'right' : 'left'"
+              },
+              "dx": {
+                "expr": "datum.v < 0 ? -5 : 5"
+              },
+              "fontSize": 12,
+              "color": "#111827"
+            },
+            "encoding": {
+              "text": {
+                "field": "v",
+                "type": "quantitative",
+                "format": ".0f"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "rise-since-2021",
+      "title": "Germany's home burglary rate fell by two thirds, then rose 44% in three years",
+      "description": "Police-recorded home burglaries per 100,000 people. Germany went from 206 in 2015 to 65 in 2021 and 94 in 2024. Switzerland and Italy have also risen since the pandemic years. Austria rose until 2023, then fell 17% in 2024. All four remain well below their peaks. Countries count burglary differently, so compare each line with its own past.",
+      "resources": [
+        "rates"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": 360,
+        "transform": [
+          {
+            "filter": {
+              "field": "country",
+              "oneOf": [
+                "Germany",
+                "Switzerland",
+                "Italy",
+                "Austria"
+              ]
+            }
+          },
+          {
+            "filter": "isValid(datum.home_burglary_rate) && datum.home_burglary_rate !== ''"
+          },
+          {
+            "calculate": "isDate(datum.year) ? utcyear(datum.year) : toNumber(datum.year)",
+            "as": "x"
+          },
+          {
+            "calculate": "toNumber(datum.home_burglary_rate) / 1",
+            "as": "v"
+          },
+          {
+            "calculate": "datum.country === 'Germany' ? 'Germany' : datum.country === 'Switzerland' ? 'Switzerland' : datum.country === 'Italy' ? 'Italy' : datum.country === 'Austria' ? 'Austria' : ''",
+            "as": "lab"
+          },
+          {
+            "calculate": "datum.lab === 'Germany' ? 6 : datum.lab === 'Switzerland' ? 0 : datum.lab === 'Italy' ? 0 : datum.lab === 'Austria' ? 8 : 0",
+            "as": "ldy"
+          },
+          {
+            "filter": "datum.x >= 2009"
+          },
+          {
+            "window": [
+              {
+                "op": "lag",
+                "field": "x",
+                "as": "px"
+              }
+            ],
+            "sort": [
+              {
+                "field": "x"
+              }
+            ],
+            "groupby": [
+              "lab"
+            ]
+          },
+          {
+            "calculate": "isValid(datum.px) && datum.x - datum.px > 1.5 ? 1 : 0",
+            "as": "brk"
+          },
+          {
+            "window": [
+              {
+                "op": "sum",
+                "field": "brk",
+                "as": "seg"
+              }
+            ],
+            "sort": [
+              {
+                "field": "x"
+              }
+            ],
+            "groupby": [
+              "lab"
+            ]
+          }
+        ],
+        "encoding": {
+          "x": {
+            "field": "x",
+            "type": "quantitative",
+            "title": null,
+            "axis": {
+              "grid": false,
+              "tickCount": 8,
+              "format": "d"
+            },
+            "scale": {
+              "nice": false,
+              "domainMax": 2024,
+              "domainMin": 2009
+            }
+          }
+        },
+        "layer": [
+          {
+            "mark": {
+              "type": "line",
+              "strokeWidth": 2.5
+            },
+            "encoding": {
+              "y": {
+                "field": "v",
+                "type": "quantitative",
+                "title": "Home burglaries per 100,000 people",
+                "scale": {
+                  "zero": true
+                },
+                "axis": {
+                  "tickCount": 6,
+                  "format": ",.0f"
+                }
+              },
+              "color": {
+                "field": "lab",
+                "type": "nominal",
+                "legend": null,
+                "scale": {
+                  "domain": [
+                    "Germany",
+                    "Switzerland",
+                    "Italy",
+                    "Austria"
+                  ],
+                  "range": [
+                    "#111827",
+                    "#2563eb",
+                    "#c2410c",
+                    "#8b929d"
+                  ]
+                }
+              },
+              "detail": {
+                "field": "seg",
+                "type": "nominal"
+              },
+              "tooltip": [
+                {
+                  "field": "lab",
+                  "title": "Series"
+                },
+                {
+                  "field": "x",
+                  "title": "Year",
+                  "format": "d"
+                },
+                {
+                  "field": "v",
+                  "title": "Home burglaries per 100,000 people",
+                  "format": ",.0f"
+                }
+              ]
+            }
+          },
+          {
+            "transform": [
+              {
+                "joinaggregate": [
+                  {
+                    "op": "count",
+                    "as": "nseg"
+                  }
+                ],
+                "groupby": [
+                  "lab",
+                  "seg"
+                ]
+              },
+              {
+                "filter": "datum.nseg === 1"
+              }
+            ],
+            "mark": {
+              "type": "point",
+              "filled": true,
+              "size": 22,
+              "opacity": 1
+            },
+            "encoding": {
+              "y": {
+                "field": "v",
+                "type": "quantitative",
+                "title": "Home burglaries per 100,000 people",
+                "scale": {
+                  "zero": true
+                },
+                "axis": {
+                  "tickCount": 6,
+                  "format": ",.0f"
+                }
+              },
+              "color": {
+                "field": "lab",
+                "type": "nominal",
+                "legend": null,
+                "scale": {
+                  "domain": [
+                    "Germany",
+                    "Switzerland",
+                    "Italy",
+                    "Austria"
+                  ],
+                  "range": [
+                    "#111827",
+                    "#2563eb",
+                    "#c2410c",
+                    "#8b929d"
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "transform": [
+              {
+                "joinaggregate": [
+                  {
+                    "op": "max",
+                    "field": "x",
+                    "as": "lastx"
+                  }
+                ],
+                "groupby": [
+                  "lab"
+                ]
+              },
+              {
+                "filter": "datum.x - datum.lastx == 0"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "align": "left",
+              "baseline": "middle",
+              "dx": 7,
+              "dy": {
+                "expr": "datum.ldy"
+              },
+              "fontSize": 13,
+              "fontWeight": "bold"
+            },
+            "encoding": {
+              "y": {
+                "field": "v",
+                "type": "quantitative",
+                "title": "Home burglaries per 100,000 people",
+                "scale": {
+                  "zero": true
+                },
+                "axis": {
+                  "tickCount": 6,
+                  "format": ",.0f"
+                }
+              },
+              "text": {
+                "field": "lab"
+              },
+              "color": {
+                "field": "lab",
+                "type": "nominal",
+                "legend": null,
+                "scale": {
+                  "domain": [
+                    "Germany",
+                    "Switzerland",
+                    "Italy",
+                    "Austria"
+                  ],
+                  "range": [
+                    "#111827",
+                    "#2563eb",
+                    "#c2410c",
+                    "#8b929d"
+                  ]
+                }
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "netherlands-denmark",
+      "title": "Dutch home burglary has fallen 77% since 2012, Danish home burglary 64%",
+      "description": "Police-recorded home burglaries per 100,000 people since 2010. The Netherlands went from 513 in 2012 to 117 in 2024, and Denmark from 1,038 to 371. The Danish count appears to include uninhabited buildings as well as houses and flats, so part of the gap between the lines may be down to counting.",
+      "resources": [
+        "rates"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": 360,
+        "transform": [
+          {
+            "filter": {
+              "field": "country",
+              "oneOf": [
+                "Denmark",
+                "Netherlands"
+              ]
+            }
+          },
+          {
+            "filter": "isValid(datum.home_burglary_rate) && datum.home_burglary_rate !== ''"
+          },
+          {
+            "calculate": "isDate(datum.year) ? utcyear(datum.year) : toNumber(datum.year)",
+            "as": "x"
+          },
+          {
+            "calculate": "toNumber(datum.home_burglary_rate) / 1",
+            "as": "v"
+          },
+          {
+            "calculate": "datum.country === 'Denmark' ? 'Denmark' : datum.country === 'Netherlands' ? 'Netherlands' : ''",
+            "as": "lab"
+          },
+          {
+            "calculate": "datum.lab === 'Denmark' ? 0 : datum.lab === 'Netherlands' ? 0 : 0",
+            "as": "ldy"
+          },
+          {
+            "filter": "datum.x >= 2010"
+          },
+          {
+            "window": [
+              {
+                "op": "lag",
+                "field": "x",
+                "as": "px"
+              }
+            ],
+            "sort": [
+              {
+                "field": "x"
+              }
+            ],
+            "groupby": [
+              "lab"
+            ]
+          },
+          {
+            "calculate": "isValid(datum.px) && datum.x - datum.px > 1.5 ? 1 : 0",
+            "as": "brk"
+          },
+          {
+            "window": [
+              {
+                "op": "sum",
+                "field": "brk",
+                "as": "seg"
+              }
+            ],
+            "sort": [
+              {
+                "field": "x"
+              }
+            ],
+            "groupby": [
+              "lab"
+            ]
+          }
+        ],
+        "encoding": {
+          "x": {
+            "field": "x",
+            "type": "quantitative",
+            "title": null,
+            "axis": {
+              "grid": false,
+              "tickCount": 8,
+              "format": "d"
+            },
+            "scale": {
+              "nice": false,
+              "domainMax": 2024,
+              "domainMin": 2010
+            }
+          }
+        },
+        "layer": [
+          {
+            "mark": {
+              "type": "line",
+              "strokeWidth": 2.5
+            },
+            "encoding": {
+              "y": {
+                "field": "v",
+                "type": "quantitative",
+                "title": "Home burglaries per 100,000 people",
+                "scale": {
+                  "zero": true
+                },
+                "axis": {
+                  "tickCount": 6,
+                  "format": ",.0f"
+                }
+              },
+              "color": {
+                "field": "lab",
+                "type": "nominal",
+                "legend": null,
+                "scale": {
+                  "domain": [
+                    "Denmark",
+                    "Netherlands"
+                  ],
+                  "range": [
+                    "#2563eb",
+                    "#111827"
+                  ]
+                }
+              },
+              "detail": {
+                "field": "seg",
+                "type": "nominal"
+              },
+              "tooltip": [
+                {
+                  "field": "lab",
+                  "title": "Series"
+                },
+                {
+                  "field": "x",
+                  "title": "Year",
+                  "format": "d"
+                },
+                {
+                  "field": "v",
+                  "title": "Home burglaries per 100,000 people",
+                  "format": ",.0f"
+                }
+              ]
+            }
+          },
+          {
+            "transform": [
+              {
+                "joinaggregate": [
+                  {
+                    "op": "count",
+                    "as": "nseg"
+                  }
+                ],
+                "groupby": [
+                  "lab",
+                  "seg"
+                ]
+              },
+              {
+                "filter": "datum.nseg === 1"
+              }
+            ],
+            "mark": {
+              "type": "point",
+              "filled": true,
+              "size": 22,
+              "opacity": 1
+            },
+            "encoding": {
+              "y": {
+                "field": "v",
+                "type": "quantitative",
+                "title": "Home burglaries per 100,000 people",
+                "scale": {
+                  "zero": true
+                },
+                "axis": {
+                  "tickCount": 6,
+                  "format": ",.0f"
+                }
+              },
+              "color": {
+                "field": "lab",
+                "type": "nominal",
+                "legend": null,
+                "scale": {
+                  "domain": [
+                    "Denmark",
+                    "Netherlands"
+                  ],
+                  "range": [
+                    "#2563eb",
+                    "#111827"
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "transform": [
+              {
+                "joinaggregate": [
+                  {
+                    "op": "max",
+                    "field": "x",
+                    "as": "lastx"
+                  }
+                ],
+                "groupby": [
+                  "lab"
+                ]
+              },
+              {
+                "filter": "datum.x - datum.lastx == 0"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "align": "left",
+              "baseline": "middle",
+              "dx": 7,
+              "dy": {
+                "expr": "datum.ldy"
+              },
+              "fontSize": 13,
+              "fontWeight": "bold"
+            },
+            "encoding": {
+              "y": {
+                "field": "v",
+                "type": "quantitative",
+                "title": "Home burglaries per 100,000 people",
+                "scale": {
+                  "zero": true
+                },
+                "axis": {
+                  "tickCount": 6,
+                  "format": ",.0f"
+                }
+              },
+              "text": {
+                "field": "lab"
+              },
+              "color": {
+                "field": "lab",
+                "type": "nominal",
+                "legend": null,
+                "scale": {
+                  "domain": [
+                    "Denmark",
+                    "Netherlands"
+                  ],
+                  "range": [
+                    "#2563eb",
+                    "#111827"
+                  ]
+                }
+              }
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

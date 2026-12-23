@@ -1,0 +1,104 @@
+country,iso3,offence,first_year,rate,previous_year,previous_rate,basis,note
+Albania,ALB,home burglary,2014,57.21,2011,34.57,jump,No rates for 2012 and 2013 and two thirds higher afterwards
+Bulgaria,BGR,home burglary,2018,93.55,2015,61.55,jump,No figures for 2016 and 2017 and a higher level afterwards
+Czechia,CZE,home burglary,2013,151.75,2012,52.15,jump,Nearly triples in one year
+France,FRA,home burglary,2020,259.67,2016,361.29,jump,No figures for 2017 to 2019 and more than a quarter lower afterwards; Eurostat says French categories do not match this one
+Greece,GRC,home burglary,2017,91.88,2016,217.18,jump,More than halves in one year while theft rises by more than half
+Kosovo,XKX,home burglary,2016,252.14,2011,185.54,jump,No rates for 2012 to 2015 and a higher level afterwards
+Latvia,LVA,home burglary,2010,37.73,2009,83.64,jump,More than halves in one year
+Latvia,LVA,home burglary,2016,88.02,2015,12.84,jump,Nearly seven times higher in one year
+Luxembourg,LUX,home burglary,2020,171.86,2016,368.42,jump,No figures for 2017 to 2019 and less than half the level afterwards
+Netherlands,NLD,home burglary,2010,475.6,2009,573.71,inferred,"Other Dutch offences jump this year, and Statistics Netherlands' series on the current police classification starts in 2010"
+Poland,POL,home burglary,2014,33.04,2013,60.11,jump,Nearly halves in one year
+Poland,POL,home burglary,2017,55.62,2015,30.04,jump,No figure for 2016 and nearly twice the level afterwards
+Romania,ROU,home burglary,2014,128.3,2013,75.35,jump,One year far above the years on either side
+Romania,ROU,home burglary,2015,76.07,2014,128.3,jump,Back to the earlier level after one high year
+Serbia,SRB,home burglary,2016,111.6,2015,77.46,jump,Rises by almost half while burglary of all kinds falls
+Slovenia,SVN,home burglary,2021,65.1,2020,127.54,jump,Nearly halves in one year
+Türkiye,TUR,home burglary,2017,131.83,2012,72.51,jump,No figures for 2013 to 2016 and nearly twice the level afterwards
+Türkiye,TUR,home burglary,2024,35.11,2023,66.13,jump,"Falls by almost half in one year; Eurostat's notes credit ""increased precautions"""
+Albania,ALB,burglary,2021,26.36,2016,5.23,jump,No rates for 2017 to 2020 and five times the level afterwards
+Bosnia and Herzegovina,BIH,burglary,2009,328.23,2008,100.06,jump,One year more than three times as high
+Bosnia and Herzegovina,BIH,burglary,2010,90.37,2009,328.23,jump,Back to the earlier level after one high year
+Bosnia and Herzegovina,BIH,burglary,2011,380.39,2010,90.37,jump,More than four times higher in one year
+Czechia,CZE,burglary,2021,292.98,2020,193.2,jump,Rises by half in one year
+Finland,FIN,burglary,2013,176.77,2012,450.04,jump,Falls by three fifths in one year
+Greece,GRC,burglary,2017,181.95,2016,414.35,jump,More than halves in one year while theft rises by more than half
+Latvia,LVA,burglary,2010,72.39,2009,132.97,jump,Nearly halves in one year
+Latvia,LVA,burglary,2016,323.27,2015,25.23,jump,Nearly thirteen times higher in one year
+Luxembourg,LUX,burglary,2015,374.98,2014,794.64,jump,More than halves in one year
+Luxembourg,LUX,burglary,2018,609.13,2017,342.66,jump,Rises by more than three quarters in one year
+Netherlands,NLD,burglary,2010,744.22,2009,1721.39,jump,More than halves in one year; Statistics Netherlands' series on the current police classification starts in 2010
+North Macedonia,MKD,burglary,2021,2.08,2014,634.53,jump,No figures for 2015 to 2020 and a tiny fraction of the earlier level afterwards
+Romania,ROU,burglary,2014,256.26,2013,97.77,jump,More than doubles in one year
+Romania,ROU,burglary,2015,148.77,2014,256.26,jump,Falls by more than two fifths after one high year
+Serbia,SRB,burglary,2013,441.33,2012,243.96,jump,Rises by more than three quarters in one year
+Slovenia,SVN,burglary,2021,225.13,2020,395.11,jump,Falls by more than two fifths in one year
+Türkiye,TUR,burglary,2024,60.17,2023,107.06,jump,"Falls by more than two fifths in one year; Eurostat's notes credit ""increased precautions"""
+Albania,ALB,theft,2011,163.19,2009,96.49,jump,No rate for 2010 and more than two thirds higher afterwards
+Albania,ALB,theft,2014,274.9,2011,163.19,jump,No rates for 2012 and 2013 and more than two thirds higher afterwards
+Bosnia and Herzegovina,BIH,theft,2010,295.57,2009,175.34,jump,One year two thirds higher than the year before
+Bosnia and Herzegovina,BIH,theft,2011,175.3,2010,295.57,jump,Back to the earlier level after one high year
+Cyprus,CYP,theft,2010,203.87,2009,365.4,jump,"Falls by more than two fifths in one year, to below the figure for vehicle theft"
+Czechia,CZE,theft,2021,256.58,2020,426.77,documented,Eurostat notes that some offences moved out of property crime
+France,FRA,theft,2009,2149.68,2008,1503.87,jump,Rises by more than two fifths in one year
+Germany,DEU,theft,2009,1595.91,2008,2496.92,jump,Falls by more than a third in one year
+Greece,GRC,theft,2017,860.55,2016,530.04,jump,Rises by more than half in one year while burglary more than halves
+Kosovo,XKX,theft,2017,312.25,2016,710.82,jump,More than halves in one year
+Netherlands,NLD,theft,2010,2289.38,2009,4266.19,jump,Nearly halves in one year; Statistics Netherlands' series on the current police classification starts in 2010
+North Macedonia,MKD,theft,2021,502.41,2014,241.22,jump,No figures for 2015 to 2020 and twice the level afterwards
+Romania,ROU,theft,2014,824.15,2013,287.5,jump,Nearly triples in one year
+Romania,ROU,theft,2015,545.72,2014,824.15,jump,Falls by a third after one high year
+Serbia,SRB,theft,2013,430.02,2012,248.04,jump,Rises by nearly three quarters in one year
+Slovakia,SVK,theft,2024,142.85,2023,217.84,jump,Falls by a third in one year
+Slovenia,SVN,theft,2019,1263.05,2018,898.94,documented,Eurostat notes that the data were corrected to include all forms of theft
+Switzerland,CHE,theft,2009,2387.94,2008,1591.06,jump,Rises by half in one year
+Türkiye,TUR,theft,2024,100.69,2023,213.04,jump,More than halves in one year
+Albania,ALB,vehicle theft,2014,13.84,2011,21.58,jump,No rates for 2012 and 2013 and a third lower afterwards
+Austria,AUT,vehicle theft,2010,61.66,2009,111.45,jump,Falls by more than two fifths in one year
+Austria,AUT,vehicle theft,2013,135.8,2012,52.88,jump,More than doubles in one year
+Austria,AUT,vehicle theft,2017,57.14,2016,103.83,jump,Falls by almost half in one year
+Croatia,HRV,vehicle theft,2019,44.82,2018,22.48,jump,Doubles in one year
+Cyprus,CYP,vehicle theft,2023,11.17,2017,112.31,jump,No figures for 2018 to 2022 and a tenth of the earlier level afterwards
+Czechia,CZE,vehicle theft,2009,657.17,2008,305.45,jump,More than doubles in one year
+Czechia,CZE,vehicle theft,2016,86.8,2015,288.35,jump,Falls by more than two thirds in one year
+Czechia,CZE,vehicle theft,2021,29.98,2020,56.92,jump,Nearly halves in one year
+Estonia,EST,vehicle theft,2017,13.68,2016,28.34,jump,More than halves in one year
+France,FRA,vehicle theft,2020,179.54,2016,241.93,jump,No figures for 2017 to 2019 and a quarter lower afterwards; Eurostat says French categories do not match this one
+Germany,DEU,vehicle theft,2023,70.86,2021,47.11,jump,Rises by half in one year
+Greece,GRC,vehicle theft,2011,633.95,2010,248.1,jump,One year far above the years on either side
+Greece,GRC,vehicle theft,2012,281.12,2011,633.95,jump,Back near the earlier level after one high year
+Hungary,HUN,vehicle theft,2015,32.22,2014,48.63,jump,Falls by a third in one year
+Iceland,ISL,vehicle theft,2015,20.96,2014,120.37,jump,Falls by more than four fifths in one year
+Ireland,IRL,vehicle theft,2015,104.8,2014,167.41,jump,Falls by more than a third in one year
+Kosovo,XKX,vehicle theft,2011,24.19,2010,15.35,jump,Rises by more than half in one year
+Latvia,LVA,vehicle theft,2016,49.52,2015,74.67,jump,Falls by a third in one year
+Latvia,LVA,vehicle theft,2017,17.54,2016,49.52,jump,Falls by almost two thirds in one year
+Latvia,LVA,vehicle theft,2020,40.42,2019,23.54,jump,One year far above the years on either side
+Latvia,LVA,vehicle theft,2021,22.55,2020,40.42,jump,Back to the earlier level after one high year
+Lithuania,LTU,vehicle theft,2024,26.99,2023,11.72,jump,More than doubles in one year
+Luxembourg,LUX,vehicle theft,2013,425.48,2012,70.88,jump,Six times higher in one year
+Luxembourg,LUX,vehicle theft,2015,53.65,2014,407.51,jump,Falls by almost nine tenths in one year
+Luxembourg,LUX,vehicle theft,2019,262.59,2018,48.67,jump,More than five times higher in one year
+Netherlands,NLD,vehicle theft,2010,244.71,2009,132.54,jump,Nearly doubles in one year; Statistics Netherlands' series on the current police classification starts in 2010
+North Macedonia,MKD,vehicle theft,2021,12.52,2014,26.24,jump,No figures for 2015 to 2020 and less than half the level afterwards
+Romania,ROU,vehicle theft,2013,14.45,2012,8.1,jump,Rises by more than three quarters in one year
+Romania,ROU,vehicle theft,2014,27.21,2013,14.45,jump,Rises by almost nine tenths in one year
+Romania,ROU,vehicle theft,2016,6.9,2015,23.45,jump,Falls by more than two thirds in one year
+Romania,ROU,vehicle theft,2017,14.9,2016,6.9,jump,More than doubles in one year
+Romania,ROU,vehicle theft,2019,30.66,2018,10.69,jump,Nearly triples in one year
+Romania,ROU,vehicle theft,2024,13.86,2023,32.68,jump,More than halves in one year
+Sweden,SWE,vehicle theft,2020,413.12,2019,196,documented,Eurostat notes that theft of vehicle parts is now included
+Türkiye,TUR,vehicle theft,2016,67.57,2012,41.5,jump,No figures for 2013 to 2015 and more than half as high again afterwards
+Italy,ITA,robbery,2014,64.55,2013,106.84,jump,Falls by two fifths in one year
+Kosovo,XKX,robbery,2016,16.26,2011,35.06,jump,No rates for 2012 to 2015 and less than half the level afterwards
+Kosovo,XKX,robbery,2019,11.42,2018,17.9,jump,Falls by more than a third in one year
+Montenegro,MNE,robbery,2011,23.23,2010,0.48,jump,Nearly fifty times higher in one year
+North Macedonia,MKD,robbery,2014,14.76,2013,22.69,jump,Falls by a third in one year
+North Macedonia,MKD,robbery,2017,20.11,2016,11.97,jump,Rises by two thirds in one year
+North Macedonia,MKD,robbery,2024,9.8,2023,16.12,jump,Falls by two fifths in one year
+Norway,NOR,robbery,2014,20.81,2013,33,jump,Falls by more than a third in one year
+Norway,NOR,robbery,2023,25.18,2022,16.66,jump,Rises by half in one year
+Romania,ROU,robbery,2012,15.89,2011,10.51,jump,Rises by half in one year
+Romania,ROU,robbery,2014,32.17,2013,14.65,jump,More than doubles in one year
+Romania,ROU,robbery,2015,16.9,2014,32.17,jump,Back near the earlier level after one high year
